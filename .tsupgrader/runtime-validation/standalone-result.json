@@ -1,0 +1,164 @@
+{
+  "planHash": "ca5667378967627f89bfd649810ebdc5c096e51dd2d1b2ea4936bcec7c3a7f45",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-11-27T10:54:44.9195346Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "frontend-builds",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E fulmora@0.1.0 build\r\n\u003E npm --prefix frontend run build\r\n\r\n\r\n\u003E fulmora-web@0.1.0 build\r\n\u003E vite build\r\n\r\n\u001B[36mvite v6.4.6 \u001B[32mbuilding for production...\u001B[36m\u001B[39m\r\ntransforming...\r\n\u001B[33mnode_modules/zod/v4/core/util.js (400:0): A comment\r\n\r\n\u0022// Wrapped in a \u0060@__PURE__\u0060 IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on \u0060Number\u0060, so the bare object literal survived into every bundle.\u0022\r\n\r\nin \u0022node_modules/zod/v4/core/util.js\u0022 contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\u001B[39m\r\n\u001B[33mnode_modules/zod/v4/core/regexes.js (74:0): A comment\r\n\r\n\u0022/** Anchors a pattern source. The interpolation lives here rather than at the call site because\r\n * esbuild will not drop a \u0060@__PURE__\u0060 call whose own argument interpolates a variable, but it\r\n * will drop \u0060anchor(dateSource)\u0060. Keeping it inline pinned \u0060date\u0060 into every bundle. */\u0022\r\n\r\nin \u0022node_modules/zod/v4/core/regexes.js\u0022 contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.\u001B[39m\r\n\u001B[32m\u2713\u001B[39m 1803 modules transformed.\r\nrendering chunks...\r\ncomputing gzip size...\r\n\u001B[2mdist/\u001B[22m\u001B[32mindex.html                 \u001B[39m\u001B[1m\u001B[2m  0.62 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   0.37 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[35massets/index-CTDeOBYw.css  \u001B[39m\u001B[1m\u001B[2m 24.49 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip:   5.23 kB\u001B[22m\r\n\u001B[2mdist/\u001B[22m\u001B[36massets/index-Bf2fJp57.js   \u001B[39m\u001B[1m\u001B[2m481.33 kB\u001B[22m\u001B[1m\u001B[22m\u001B[2m \u2502 gzip: 150.95 kB\u001B[22m\r\n\u001B[32m\u2713 built in 10.64s\u001B[39m\r\n",
+        "durationMs": 12929
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E fulmora@0.1.0 test\r\n\u003E npm --prefix backend test\r\n\r\n\r\n\u003E fulmora-api@0.1.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v4.1.12 C:/Users/Adarsh/Desktop/New_Project/backend\r\n\r\n\r\n Test Files  5 passed (5)\r\n      Tests  32 passed (32)\r\n   Start at  16:24:31\r\n   Duration  2.59s (transform 779ms, setup 0ms, import 5.93s, tests 783ms, environment 1ms)\r\n\r\n",
+        "durationMs": 5948,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "output_banner",
+          "testsTotal": 32,
+          "testsPassed": 32,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "frontend-tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E fulmora-web@0.1.0 test\r\n\u003E vitest run\r\n\r\n\r\n RUN  v4.1.12 C:/Users/Adarsh/Desktop/New_Project/frontend\r\n\r\n\r\n Test Files  1 passed (1)\r\n      Tests  1 passed (1)\r\n   Start at  16:24:36\r\n   Duration  1.30s (transform 54ms, setup 0ms, import 81ms, tests 7ms, environment 0ms)\r\n\r\n",
+        "durationMs": 3350,
+        "testResults": {
+          "testFramework": "vitest",
+          "runnerDetectedFrom": "output_banner",
+          "testsTotal": 1,
+          "testsPassed": 1,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "category-page-serves",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n\u003C!doctype html\u003E\r\n\u003Chtml lang=\u0022en\u0022\u003E\r\n  \u003Chead\u003E\n    \u003Cscript type=\u0022module\u0022\u003Eimport { injectIntoGlobalHook } from \u0022/@react-refresh\u0022;\ninjectIntoGlobalHook(window);\nwindow.$RefreshReg$ = () =\u003E {};\nwindow.$RefreshSig$ = () =\u003E (type) =\u003E type;\u003C/script\u003E\n\n    \u003Cscript type=\u0022module\u0022 src=\u0022/@vite/client\u0022\u003E\u003C/script\u003E\n\r\n    \u003Cmeta charset=\u0022UTF-8\u0022 /\u003E\r\n    \u003Cmeta name=\u0022viewport\u0022 content=\u0022width=device-width, initial-scale=1.0\u0022 /\u003E\r\n    \u003Cmeta name=\u0022theme-color\u0022 content=\u0022#f5f2eb\u0022 /\u003E\r\n    \u003Cmeta name=\u0022description\u0022 content=\u0022FULMORA \u2014 Everything your next idea needs. Plan a project and shop offers from trusted sellers.\u0022 /\u003E\r\n    \u003Ctitle\u003EFULMORA \u2014 Everything your next idea needs\u003C/title\u003E\r\n  \u003C/head\u003E\r\n  \u003Cbody\u003E\u003Cdiv id=\u0022root\u0022\u003E\u003C/div\u003E\u003Cscript type=\u0022module\u0022 src=\u0022/src/main.jsx\u0022\u003E\u003C/script\u003E\u003C/body\u003E\r\n\u003C/html\u003E\r\n\n--- server output ---\n\r\n\u003E fulmora-web@0.1.0 dev\r\n\u003E vite --host 0.0.0.0 --host 127.0.0.1 --port 5174\r\n\r\n\r\n  \u001B[32m\u001B[1mVITE\u001B[22m v6.4.6\u001B[39m  \u001B[2mready in \u001B[0m\u001B[1m680\u001B[22m\u001B[2m\u001B[0m ms\u001B[22m\r\n\r\n  \u001B[32m\u279C\u001B[39m  \u001B[1mLocal\u001B[22m:   \u001B[36mhttp://127.0.0.1:\u001B[1m5174\u001B[22m/\u001B[39m\r\n",
+        "durationMs": 2796
+      },
+      {
+        "name": "api-health-reports-database",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022success\u0022:true,\u0022data\u0022:{\u0022status\u0022:\u0022ok\u0022,\u0022database\u0022:\u0022connected\u0022}}\n--- server output ---\n\r\n\u003E fulmora@0.1.0 dev:api\r\n\u003E npm --prefix backend run dev\r\n\r\n\r\n\u003E fulmora-api@0.1.0 dev\r\n\u003E node --watch src/server.js\r\n\r\nFULMORA API listening on http://localhost:4400\r\n",
+        "durationMs": 3670
+      }
+    ],
+    "executions": [
+      {
+        "source": "frontend-builds",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "build"
+        ],
+        "cwd": "C:\\Users\\Adarsh\\Desktop\\New_Project",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\Adarsh\\Desktop\\New_Project",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "frontend-tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "--prefix",
+          "frontend",
+          "test"
+        ],
+        "cwd": "C:\\Users\\Adarsh\\Desktop\\New_Project",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "category-page-serves",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "--prefix",
+          "frontend",
+          "run",
+          "dev",
+          "--",
+          "--host",
+          "127.0.0.1",
+          "--port",
+          "5174"
+        ],
+        "cwd": "C:\\Users\\Adarsh\\Desktop\\New_Project",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "api-health-reports-database",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "dev:api"
+        ],
+        "cwd": "C:\\Users\\Adarsh\\Desktop\\New_Project",
+        "env": {
+          "PORT": "4400"
+        },
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

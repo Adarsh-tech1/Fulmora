@@ -1,0 +1,31 @@
+{
+  "categories": [
+    {
+      "name": "REPLACE_WITH_REAL_CATEGORY_NAME",
+      "slug": "replace-with-real-category-slug",
+      "description": "REPLACE_WITH_REAL_CATEGORY_DESCRIPTION"
+    }
+  ],
+  "products": [
+    {
+      "name": "REPLACE_WITH_REAL_PRODUCT_NAME",
+      "slug": "replace-with-real-product-slug",
+      "description": "REPLACE_WITH_REAL_PRODUCT_DESCRIPTION",
+      "categorySlug": "replace-with-real-category-slug",
+      "brand": null,
+      "unit": "each",
+      "imageUrl": null,
+      "active": true
+    }
+  ],
+  "sellerListings": [
+    {
+      "sellerEmail": "REPLACE_WITH_EXISTING_APPROVED_SELLER_EMAIL",
+      "productSlug": "replace-with-real-product-slug",
+      "sku": "REPLACE_WITH_REAL_SKU",
+      "price": null,
+      "stockQuantity": null,
+      "status": "ACTIVE"
+    }
+  ]
+}

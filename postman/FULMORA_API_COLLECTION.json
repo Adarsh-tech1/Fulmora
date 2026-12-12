@@ -1,0 +1,196 @@
+{
+  "info": {
+    "_postman_id": "5993cd6f-2ad0-4bfc-a420-f7da0a8f4e3a",
+    "name": "FULMORA MVP API",
+    "description": "Development collection for FULMORA. Import, set baseUrl, register/login, then save data.accessToken to accessToken. MOCK checkout is a no-charge development simulation, not a payment provider.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "productId", "value": "1" },
+    { "key": "listingId", "value": "1" },
+    { "key": "projectId", "value": "1" },
+    { "key": "cartItemId", "value": "1" },
+    { "key": "orderId", "value": "1" },
+    { "key": "sellerOrderId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health and Catalog",
+      "item": [
+        {
+          "name": "Health check",
+          "request": { "method": "GET", "url": "http://localhost:4000/health" }
+        },
+        {
+          "name": "List categories",
+          "request": { "method": "GET", "url": "{{baseUrl}}/categories" }
+        },
+        {
+          "name": "Search products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products?search=paint&page=1&limit=12" }
+        },
+        {
+          "name": "Get product and seller offers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products/{{productId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Customer Authentication",
+      "item": [
+        {
+          "name": "Register customer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const body = pm.response.json();",
+                  "  pm.collectionVariables.set('accessToken', body.data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"A FULMORA Customer\",\n  \"email\": \"customer@example.test\",\n  \"password\": \"ReplaceWithAUnique10CharPassword\"\n}" },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  pm.collectionVariables.set('accessToken', pm.response.json().data.accessToken);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"customer@example.test\",\n  \"password\": \"ReplaceWithAUnique10CharPassword\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Current profile",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/auth/profile" }
+        }
+      ]
+    },
+    {
+      "name": "Project Shopping",
+      "item": [
+        {
+          "name": "Create room project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Bedroom refresh\",\n  \"projectType\": \"bedroom\",\n  \"lengthM\": 4,\n  \"widthM\": 3,\n  \"heightM\": 2.7,\n  \"budget\": 80000\n}" },
+            "url": "{{baseUrl}}/projects"
+          }
+        },
+        {
+          "name": "List my projects",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/projects" }
+        },
+        {
+          "name": "Project shopping list",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/projects/{{projectId}}/shopping-list" }
+        }
+      ]
+    },
+    {
+      "name": "Cart and Checkout",
+      "item": [
+        {
+          "name": "Add seller offer to cart",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"listingId\": {{listingId}},\n  \"quantity\": 1\n}" },
+            "url": "{{baseUrl}}/cart/items"
+          }
+        },
+        {
+          "name": "Get live cart",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/cart" }
+        },
+        {
+          "name": "Checkout quote",
+          "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/checkout/quote" }
+        },
+        {
+          "name": "Place COD order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"paymentMethod\": \"COD\",\n  \"address\": {\n    \"recipientName\": \"FULMORA Customer\",\n    \"phone\": \"+919000000000\",\n    \"addressLine1\": \"12 Example Street\",\n    \"city\": \"Bengaluru\",\n    \"state\": \"Karnataka\",\n    \"postalCode\": \"560001\",\n    \"country\": \"India\"\n  }\n}" },
+            "url": "{{baseUrl}}/checkout"
+          }
+        },
+        {
+          "name": "Place development-only no-charge mock order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"paymentMethod\": \"MOCK\",\n  \"address\": {\n    \"recipientName\": \"FULMORA Customer\",\n    \"phone\": \"+919000000000\",\n    \"addressLine1\": \"12 Example Street\",\n    \"city\": \"Bengaluru\",\n    \"state\": \"Karnataka\",\n    \"postalCode\": \"560001\",\n    \"country\": \"India\"\n  }\n}" },
+            "url": "{{baseUrl}}/checkout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Orders and Seller",
+      "item": [
+        {
+          "name": "My orders",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/orders" }
+        },
+        {
+          "name": "Order details",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/orders/{{orderId}}" }
+        },
+        {
+          "name": "Register seller profile",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"businessName\": \"My Home Studio\",\n  \"businessType\": \"Home improvement\",\n  \"phone\": \"+919000000000\",\n  \"address\": \"12 Example Street, Bengaluru\",\n  \"gstin\": \"\"\n}" },
+            "url": "{{baseUrl}}/sellers/register"
+          }
+        },
+        {
+          "name": "Seller dashboard",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/sellers/me/dashboard" }
+        },
+        {
+          "name": "Seller orders",
+          "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }], "url": "{{baseUrl}}/seller/orders" }
+        },
+        {
+          "name": "Update seller suborder status",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"PROCESSING\"\n}" },
+            "url": "{{baseUrl}}/seller/orders/{{sellerOrderId}}/status"
+          }
+        }
+      ]
+    }
+  ]
+}

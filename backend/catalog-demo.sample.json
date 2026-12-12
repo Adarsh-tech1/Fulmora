@@ -1,0 +1,33 @@
+{
+  "categories": [],
+  "products": [
+    {
+      "name": "Sample warm-white wall paint",
+      "slug": "sample-warm-white-wall-paint",
+      "description": "Temporary demo item. This is not a real product or verified product specification.",
+      "categorySlug": "paint-wall",
+      "unit": "litre",
+      "imageUrl": "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?auto=format&fit=crop&w=900&q=80",
+      "active": true
+    },
+    {
+      "name": "Sample soft-white ceiling light",
+      "slug": "sample-soft-white-ceiling-light",
+      "description": "Temporary demo item. This is not a real product or verified product specification.",
+      "categorySlug": "lighting",
+      "unit": "each",
+      "imageUrl": "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85",
+      "active": true
+    },
+    {
+      "name": "Sample DIY roller kit",
+      "slug": "sample-diy-roller-kit",
+      "description": "Temporary demo item. This is not a real product or verified product specification.",
+      "categorySlug": "tools-hardware",
+      "unit": "kit",
+      "imageUrl": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80",
+      "active": true
+    }
+  ],
+  "sellerListings": []
+}

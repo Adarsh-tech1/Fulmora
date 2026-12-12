@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { requireAuth } from '../../middleware/auth.js';
+import { validate } from '../../middleware/validate.js';
+import { ordersController } from './orders.controller.js';
+import { checkoutSchema, sellerOrderStatusSchema } from './checkout.validation.js';
+export const ordersRoutes = Router();
+ordersRoutes.use(requireAuth);
+ordersRoutes.post('/checkout/quote', ordersController.quote);
+ordersRoutes.post('/checkout', validate(checkoutSchema), ordersController.checkout);
+ordersRoutes.get('/orders', ordersController.list);
+ordersRoutes.get('/orders/:id', ordersController.get);
+ordersRoutes.post('/orders/:id/cancel', ordersController.cancel);
+ordersRoutes.get('/seller/orders', ordersController.sellerList);
+ordersRoutes.put('/seller/orders/:id/status', validate(sellerOrderStatusSchema), ordersController.sellerStatus);

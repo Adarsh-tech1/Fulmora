@@ -1,0 +1,41 @@
+{
+  "categories": [
+    {
+      "name": "Paint & Wall",
+      "slug": "paint-wall",
+      "description": "Paint, primers, wallpaper and decorating supplies"
+    },
+    {
+      "name": "Lighting",
+      "slug": "lighting",
+      "description": "Indoor and outdoor lighting fixtures"
+    },
+    {
+      "name": "Furniture",
+      "slug": "furniture",
+      "description": "Furniture for home and workspace"
+    },
+    {
+      "name": "Tools & Hardware",
+      "slug": "tools-hardware",
+      "description": "Tools and hardware for DIY projects"
+    },
+    {
+      "name": "Flooring",
+      "slug": "flooring",
+      "description": "Flooring and installation supplies"
+    },
+    {
+      "name": "Electrical",
+      "slug": "electrical",
+      "description": "Electrical fittings and accessories"
+    },
+    {
+      "name": "Plumbing",
+      "slug": "plumbing",
+      "description": "Plumbing materials and fixtures"
+    }
+  ],
+  "products": [],
+  "sellerListings": []
+}

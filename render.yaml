@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: fulmora-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
